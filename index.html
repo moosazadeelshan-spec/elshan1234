@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سایت قدرتمند</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #fdbb2d;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #1a2a6c;
+            outline: none;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .admin-panel, .user-panel {
+            display: none;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .logout-btn {
+            background: #b21f1f;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background-color: #1a2a6c;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .challenge {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge h3 {
+            margin-bottom: 15px;
+            color: #1a2a6c;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 10px 15px;
+            background-color: #e9e9e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #d9d9d9;
+        }
+        
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .video-item {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-thumbnail {
+            height: 150px;
+            background-color: #1a2a6c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .video-info {
+            padding: 15px;
+        }
+        
+        .video-info h4 {
+            margin-bottom: 10px;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                max-width: 95%;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .video-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>سایت قدرتمند</h1>
+            <p>سیستم مدیریت چالش‌ها و محتوای آموزشی</p>
+        </div>
+        
+        <div class="content">
+            <!-- صفحه ورود -->
+            <div id="login-page" class="login-page">
+                <h2 style="text-align: center; margin-bottom: 25px;">ورود به سیستم</h2>
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="username">نام کاربری:</label>
+                        <input type="text" id="username" placeholder="نام کاربری خود را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">رمز عبور:</label>
+                        <input type="password" id="password" placeholder="رمز عبور خود را وارد کنید">
+                    </div>
+                    <button class="btn" id="login-btn">ورود</button>
+                    <div id="login-message" class="message" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- پنل مدیر -->
+            <div id="admin-panel" class="admin-panel">
+                <div class="panel-header">
+                    <h2>پنل مدیریت</h2>
+                    <button class="btn logout-btn" id="admin-logout">خروج</button>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="challenges">مدیریت چالش‌ها</div>
+                    <div class="tab" data-tab="videos">مدیریت ویدیوها</div>
+                </div>
+                
+                <div class="tab-content active" id="challenges">
+                    <h3>مدیریت چالش‌ها</h3>
+                    <div class="challenge">
+                        <h4>افزودن چالش جدید</h4>
+                        <div class="form-group">
+                            <label for="challenge-question">سوال چالش:</label>
+                            <input type="text" id="challenge-question" placeholder="سوال چالش را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="option1">گزینه ۱:</label>
+                            <input type="text" id="option1" placeholder="گزینه اول">
+                        </div>
+                        <div class="form-group">
+                            <label for="option2">گزینه ۲:</label>
+                            <input type="text" id="option2" placeholder="گزینه دوم">
+                        </div>
+                        <div class="form-group">
+                            <label for="option3">گزینه ۳:</label>
+                            <input type="text" id="option3" placeholder="گزینه سوم">
+                        </div>
+                        <div class="form-group">
+                            <label for="option4">گزینه ۴:</label>
+                            <input type="text" id="option4" placeholder="گزینه چهارم">
+                        </div>
+                        <div class="form-group">
+                            <label for="correct-answer">گزینه صحیح:</label>
+                            <select id="correct-answer">
+                                <option value="1">گزینه ۱</option>
+                                <option value="2">گزینه ۲</option>
+                                <option value="3">گزینه ۳</option>
+                                <option value="4">گزینه ۴</option>
+                            </select>
+                        </div>
+                        <button class="btn" id="add-challenge">افزودن چالش</button>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">چالش‌های موجود</h3>
+                    <div id="admin-challenges-list">
+                        <!-- چالش‌ها در اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="videos">
+                    <h3>مدیریت ویدیوها</h3>
+                    <div class="challenge">
+                        <h4>افزودن ویدیو جدید</h4>
+                        <div class="form-group">
+                            <label for="video-title">عنوان ویدیو:</label>
+                            <input type="text" id="video-title" placeholder="عنوان ویدیو را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="video-url">لینک ویدیو:</label>
+                            <input type="text" id="video-url" placeholder="لینک ویدیو را وارد کنید">
+                        </div>
+                        <button class="btn" id="add-video">افزودن ویدیو</button>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">ویدیوهای موجود</h3>
+                    <div id="admin-videos-list" class="video-container">
+                        <!-- ویدیوها در اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- پنل کاربر عادی -->
+            <div id="user-panel" class="user-panel">
+                <div class="panel-header">
+                    <h2>پنل کاربری</h2>
+                    <button class="btn logout-btn" id="user-logout">خروج</button>
+                </div>
+                
+                <div class="tabs">
+                    <div class="tab active" data-tab="user-challenges">چالش‌ها</div>
+                    <div class="tab" data-tab="user-videos">ویدیوها</div>
+                </div>
+                
+                <div class="tab-content active" id="user-challenges">
+                    <h3>چالش‌ها</h3>
+                    <div id="user-challenges-list">
+                        <!-- چالش‌ها در اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="user-videos">
+                    <h3>ویدیوهای آموزشی</h3>
+                    <div id="user-videos-list" class="video-container">
+                        <!-- ویدیوها در اینجا نمایش داده می‌شوند -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داده‌های نمونه
+        let challenges = [
+            {
+                id: 1,
+                question: "کدام زبان برنامه‌نویسی برای توسعه Front-end استفاده می‌شود؟",
+                options: ["Python", "JavaScript", "Java", "C++"],
+                correctAnswer: 2
+            },
+            {
+                id: 2,
+                question: "کدام تگ HTML برای ایجاد یک لینک استفاده می‌شود؟",
+                options: ["<link>", "<a>", "<href>", "<url>"],
+                correctAnswer: 2
+            }
+        ];
+        
+        let videos = [
+            {
+                id: 1,
+                title: "آموزش HTML مقدماتی",
+                url: "https://example.com/video1"
+            },
+            {
+                id: 2,
+                title: "آموزش CSS پیشرفته",
+                url: "https://example.com/video2"
+            }
+        ];
+        
+        // المنت‌های DOM
+        const loginPage = document.getElementById('login-page');
+        const adminPanel = document.getElementById('admin-panel');
+        const userPanel = document.getElementById('user-panel');
+        const loginBtn = document.getElementById('login-btn');
+        const adminLogoutBtn = document.getElementById('admin-logout');
+        const userLogoutBtn = document.getElementById('user-logout');
+        const loginMessage = document.getElementById('login-message');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        
+        // مدیریت رویدادها
+        loginBtn.addEventListener('click', handleLogin);
+        adminLogoutBtn.addEventListener('click', handleLogout);
+        userLogoutBtn.addEventListener('click', handleLogout);
+        
+        // مدیریت تب‌ها
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // حذف کلاس active از همه تب‌ها و محتواها
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // اضافه کردن کلاس active به تب و محتوای انتخاب شده
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // مدیریت چالش‌ها در پنل مدیر
+        document.getElementById('add-challenge').addEventListener('click', function() {
+            const question = document.getElementById('challenge-question').value;
+            const option1 = document.getElementById('option1').value;
+            const option2 = document.getElementById('option2').value;
+            const option3 = document.getElementById('option3').value;
+            const option4 = document.getElementById('option4').value;
+            const correctAnswer = parseInt(document.getElementById('correct-answer').value);
+            
+            if (question && option1 && option2 && option3 && option4) {
+                const newChallenge = {
+                    id: challenges.length + 1,
+                    question: question,
+                    options: [option1, option2, option3, option4],
+                    correctAnswer: correctAnswer
+                };
+                
+                challenges.push(newChallenge);
+                renderAdminChallenges();
+                renderUserChallenges();
+                
+                // پاک کردن فرم
+                document.getElementById('challenge-question').value = '';
+                document.getElementById('option1').value = '';
+                document.getElementById('option2').value = '';
+                document.getElementById('option3').value = '';
+                document.getElementById('option4').value = '';
+                document.getElementById('correct-answer').value = '1';
+                
+                showMessage('چالش با موفقیت افزوده شد', 'success');
+            } else {
+                showMessage('لطفاً تمام فیلدها را پر کنید', 'error');
+            }
+        });
+        
+        // مدیریت ویدیوها در پنل مدیر
+        document.getElementById('add-video').addEventListener('click', function() {
+            const title = document.getElementById('video-title').value;
+            const url = document.getElementById('video-url').value;
+            
+            if (title && url) {
+                const newVideo = {
+                    id: videos.length + 1,
+                    title: title,
+                    url: url
+                };
+                
+                videos.push(newVideo);
+                renderAdminVideos();
+                renderUserVideos();
+                
+                // پاک کردن فرم
+                document.getElementById('video-title').value = '';
+                document.getElementById('video-url').value = '';
+                
+                showMessage('ویدیو با موفقیت افزوده شد', 'success');
+            } else {
+                showMessage('لطفاً تمام فیلدها را پر کنید', 'error');
+            }
+        });
+        
+        // توابع
+        function handleLogin() {
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            
+            if (username === '12' && password === '12') {
+                // مدیر
+                loginPage.style.display = 'none';
+                adminPanel.style.display = 'block';
+                userPanel.style.display = 'none';
+                renderAdminChallenges();
+                renderAdminVideos();
+            } else if (username === '11' && password === '11') {
+                // کاربر عادی
+                loginPage.style.display = 'none';
+                adminPanel.style.display = 'none';
+                userPanel.style.display = 'block';
+                renderUserChallenges();
+                renderUserVideos();
+            } else {
+                showMessage('نام کاربری یا رمز عبور اشتباه است', 'error');
+            }
+        }
+        
+        function handleLogout() {
+            loginPage.style.display = 'block';
+            adminPanel.style.display = 'none';
+            userPanel.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+            loginMessage.style.display = 'none';
+        }
+        
+        function showMessage(message, type) {
+            loginMessage.textContent = message;
+            loginMessage.className = `message ${type}`;
+            loginMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                loginMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        function renderAdminChallenges() {
+            const container = document.getElementById('admin-challenges-list');
+            container.innerHTML = '';
+            
+            challenges.forEach(challenge => {
+                const challengeElement = document.createElement('div');
+                challengeElement.className = 'challenge';
+                challengeElement.innerHTML = `
+                    <h4>${challenge.question}</h4>
+                    <div class="options">
+                        ${challenge.options.map((option, index) => 
+                            `<div class="option">${index + 1}. ${option} ${index + 1 === challenge.correctAnswer ? '✓' : ''}</div>`
+                        ).join('')}
+                    </div>
+                    <button class="btn" style="margin-top: 10px; background: #b21f1f;" onclick="deleteChallenge(${challenge.id})">حذف چالش</button>
+                `;
+                container.appendChild(challengeElement);
+            });
+        }
+        
+        function renderAdminVideos() {
+            const container = document.getElementById('admin-videos-list');
+            container.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'video-item';
+                videoElement.innerHTML = `
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-info">
+                        <h4>${video.title}</h4>
+                        <p>${video.url}</p>
+                        <button class="btn" style="margin-top: 10px; background: #b21f1f;" onclick="deleteVideo(${video.id})">حذف ویدیو</button>
+                    </div>
+                `;
+                container.appendChild(videoElement);
+            });
+        }
+        
+        function renderUserChallenges() {
+            const container = document.getElementById('user-challenges-list');
+            container.innerHTML = '';
+            
+            challenges.forEach(challenge => {
+                const challengeElement = document.createElement('div');
+                challengeElement.className = 'challenge';
+                challengeElement.innerHTML = `
+                    <h4>${challenge.question}</h4>
+                    <div class="options">
+                        ${challenge.options.map((option, index) => 
+                            `<div class="option" onclick="checkAnswer(${challenge.id}, ${index + 1})">${index + 1}. ${option}</div>`
+                        ).join('')}
+                    </div>
+                    <div id="result-${challenge.id}" style="margin-top: 10px;"></div>
+                `;
+                container.appendChild(challengeElement);
+            });
+        }
+        
+        function renderUserVideos() {
+            const container = document.getElementById('user-videos-list');
+            container.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'video-item';
+                videoElement.innerHTML = `
+                    <div class="video-thumbnail">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="video-info">
+                        <h4>${video.title}</h4>
+                        <a href="${video.url}" target="_blank" class="btn" style="display: block; text-align: center; margin-top: 10px;">تماشای ویدیو</a>
+                    </div>
+                `;
+                container.appendChild(videoElement);
+            });
+        }
+        
+        // توابع سراسری برای استفاده در HTML
+        window.deleteChallenge = function(id) {
+            challenges = challenges.filter(challenge => challenge.id !== id);
+            renderAdminChallenges();
+            renderUserChallenges();
+            showMessage('چالش با موفقیت حذف شد', 'success');
+        };
+        
+        window.deleteVideo = function(id) {
+            videos = videos.filter(video => video.id !== id);
+            renderAdminVideos();
+            renderUserVideos();
+            showMessage('ویدیو با موفقیت حذف شد', 'success');
+        };
+        
+        window.checkAnswer = function(challengeId, selectedOption) {
+            const challenge = challenges.find(c => c.id === challengeId);
+            const resultElement = document.getElementById(`result-${challengeId}`);
+            
+            if (challenge.correctAnswer === selectedOption) {
+                resultElement.innerHTML = '<div class="message success">پاسخ شما صحیح است!</div>';
+            } else {
+                resultElement.innerHTML = '<div class="message error">پاسخ شما اشتباه است. دوباره تلاش کنید.</div>';
+            }
+        };
+        
+        // بارگذاری اولیه
+        renderAdminChallenges();
+        renderAdminVideos();
+        renderUserChallenges();
+        renderUserVideos();
+    </script>
+</body>
+</html>
